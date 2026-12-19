@@ -1,7 +1,17 @@
 "use strict";
-const frase1 = new String('Front End');
-const frase2 = String('Front End');
-const frase3 = 'Front End';
-console.log(typeof frase1);
-console.log(typeof frase2);
-console.log(typeof frase3);
+let total = 200;
+total = '300';
+function isNumber(value) {
+    if (typeof value === 'number') {
+        return true;
+    }
+    else {
+        return false;
+    }
+}
+console.log(isNumber("200"));
+// Retorna HTMLButtonElement | null
+const button = document.querySelector('button');
+// Optional chaining
+// Executa click() se button for diferente de null/undefined
+button?.click();

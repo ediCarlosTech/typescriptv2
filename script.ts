@@ -1,7 +1,20 @@
-const frase1 = new String('Front End');
-const frase2 = String('Front End');
-const frase3 = 'Front End';
+let total: string | number = 200;
+total = '300';
 
-console.log(typeof frase1);
-console.log(typeof frase2);
-console.log(typeof frase3);
+function isNumber(value: string | number) {
+
+  if (typeof value === 'number') {
+    return true;
+  } else {
+    return false;
+  }
+
+}
+
+console.log(isNumber("200"));
+
+// Retorna HTMLButtonElement | null
+const button = document.querySelector('button');
+// Optional chaining
+// Executa click() se button for diferente de null/undefined
+button?.click();
