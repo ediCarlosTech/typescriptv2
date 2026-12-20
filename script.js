@@ -1,22 +1,46 @@
 "use strict";
-const button = document.querySelector('button');
-const config = localStorage.getItem('config');
-// control flow | flow control | controle de fluxo | controle de flow
-if (button) {
-    button.click();
+// definição de classe em typescript
+class Produto {
+    nome;
+    preco;
+    constructor(nome, preco) {
+        this.nome = nome;
+        this.preco = preco;
+    }
+    precoReal() {
+        return `R$ ${this.preco}`;
+    }
 }
-button?.click();
-// bug, erro histórico
-// console.log(typeof null);
-// undefined
-let total;
-function teste() {
+const livro = new Produto("A Guerra dos Tronos", 200);
+// console.log(livro.precoReal());
+console.log(livro instanceof Produto);
+class Livro {
+    autor;
+    constructor(autor) {
+        this.autor = autor;
+    }
 }
-const jogo = {
-    nome: "Ragnarok",
-};
-const livro = {};
-jogo.nome?.toLowerCase();
-if (livro.nome) {
-    livro.nome.toLowerCase();
+class Jogo {
+    jogadores;
+    constructor(jogadores) {
+        this.jogadores = jogadores;
+    }
+}
+function buscarProduto(busca) {
+    if (busca === 'O Hobbit') {
+        return new Livro('J. R. R. Tokien');
+    }
+    if (busca === 'Dark Souls') {
+        return new Jogo(1);
+    }
+    return null;
+}
+const produto = buscarProduto('Dark Souls');
+if (produto instanceof Livro) {
+    console.log(produto.autor);
+}
+
+if (produto instanceof Jogo) {
+
+    console.log(produto.jogadores);
 }
