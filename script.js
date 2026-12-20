@@ -1,12 +1,12 @@
 "use strict";
 const links = document.querySelectorAll('.link');
-console.log(links);
+function ativarElemento(elemento) {
+    elemento.style.color = "red";
+    elemento.style.border = '2px solid red';
+}
 links.forEach(link => {
-    if (link instanceof HTMLAnchorElement) {
-        console.log(link.href);
+    console.log(link.__proto__);
+    if (link instanceof HTMLElement) {
+        ativarElemento(link);
     }
 });
-const dados = [1, 2, 3];
-const arrayLinks = Array.from(links);
-const anchorLinks = arrayLinks.filter(link => link instanceof HTMLAnchorElement);
-console.log(anchorLinks);
