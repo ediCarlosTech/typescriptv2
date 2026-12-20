@@ -1,33 +1,54 @@
-const button = document.querySelector('button');
+// const button = document.querySelector('button');
 
-function handleClick(event: PointerEvent) {
-  console.log(event.pageX);
-}
-
-
-button?.addEventListener('pointerdown', handleClick);
-
-function handleScroll(event: Event) {
-  console.log(event);
-}
-
-// window.addEventListener('scroll', handleScroll);
+// function handleClick(event: PointerEvent) {
+//   console.log(event.pageX);
+// }
 
 
-function ativarMenu(event: Event) {
-  // console.log(event);
+// button?.addEventListener('pointerdown', handleClick);
 
-  if (event instanceof MouseEvent) {
-    console.log(event.pageX);
-  }
+// function handleScroll(event: Event) {
+//   console.log(event);
+// }
 
-  if (event instanceof TouchEvent) {
-    console.log(event.touches[0].pageX);
-  }
+// // window.addEventListener('scroll', handleScroll);
+
+
+// function ativarMenu(event: Event) {
+//   // console.log(event);
+
+//   if (event instanceof MouseEvent) {
+//     console.log(event.pageX);
+//   }
+
+//   if (event instanceof TouchEvent) {
+//     console.log(event.touches[0].pageX);
+//   }
 
   
+// }
+
+// document.documentElement.addEventListener('mousedown', ativarMenu);
+// document.documentElement.addEventListener('touchstart', ativarMenu);
+// document.addEventListener('keydown', ativarMenu);
+
+// const button = document.querySelector("button");
+
+// function handleClick(this: HTMLButtonElement, event: MouseEvent) {
+//   console.log(this.innerText);
+// }
+
+// button?.addEventListener('click', handleClick);
+
+const button = document.querySelector("button");
+
+function handleClick(event: MouseEvent) {
+  const elemento = event.currentTarget;
+
+  if (elemento instanceof HTMLElement) {
+    console.log(elemento.innerText);
+  }
+
 }
 
-document.documentElement.addEventListener('mousedown', ativarMenu);
-document.documentElement.addEventListener('touchstart', ativarMenu);
-document.addEventListener('keydown', ativarMenu);
+button?.addEventListener('click', handleClick);
