@@ -1,7 +1,5 @@
 "use strict";
-const link = document.getElementById("origamid");
-if (link instanceof HTMLAnchorElement) {
-    // link.href = "https://www.origamid.com";
-    link.href = link.href.replace("http", "https");
-    console.dir(link);
+const video = document.querySelector('#videoprincipal');
+if (video instanceof HTMLVideoElement) {
+    console.log(video.volume);
 }
