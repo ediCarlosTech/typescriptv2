@@ -1,45 +1,7 @@
 "use strict";
-// definição de classe em typescript
-class Produto {
-    nome;
-    constructor(nome) {
-        this.nome = nome;
-    }
+const link = document.getElementById("origamid");
+if (link instanceof HTMLAnchorElement) {
+    // link.href = "https://www.origamid.com";
+    link.href = link.href.replace("http", "https");
+    console.dir(link);
 }
-class Livro extends Produto {
-    autor;
-    constructor(nome, autor) {
-        super(nome);
-        this.autor = autor;
-    }
-}
-class Jogo extends Produto {
-    jogadores;
-    constructor(nome, jogadores) {
-        super(nome);
-        this.jogadores = jogadores;
-    }
-}
-function buscarProduto(busca) {
-    if (busca === 'O hobbit') {
-        return new Livro("O Hobbit", "J. R. R. Tokien");
-    }
-    if (busca === 'Dark Souls') {
-        return new Jogo('Dark Souls', 1);
-    }
-    return null;
-}
-const produto = buscarProduto('Dark Souls');
-if (produto instanceof Livro) {
-    console.log(produto.autor);
-}
-// if (produto instanceof Jogo) {
-//   console.log(produto.nome);
-// }
-if (produto instanceof Produto) {
-    console.log(produto.nome);
-}
-const honda = {
-    nome: "Honda",
-};
-// console.log(honda instanceof Carro);
