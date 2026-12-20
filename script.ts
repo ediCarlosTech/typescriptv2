@@ -1,15 +1,14 @@
-const links = document.querySelectorAll('.link');
+const button = document.querySelector('button');
 
-function ativarElemento(elemento: HTMLElement) {
-  elemento.style.color = "red";
-  elemento.style.border = '2px solid red';
+function handleClick(event: PointerEvent) {
+  console.log(event.pageX);
 }
 
-links.forEach(link => {
 
-  console.log(link.__proto__);
+button?.addEventListener('pointerdown', handleClick);
 
-  if (link instanceof HTMLElement) {
-    ativarElemento(link);
-  }
-})
+function handleScroll(event: Event) {
+  console.log(event);
+}
+
+window.addEventListener('scroll', handleScroll);

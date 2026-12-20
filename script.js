@@ -1,12 +1,10 @@
 "use strict";
-const links = document.querySelectorAll('.link');
-function ativarElemento(elemento) {
-    elemento.style.color = "red";
-    elemento.style.border = '2px solid red';
+const button = document.querySelector('button');
+function handleClick(event) {
+    console.log(event.pageX);
 }
-links.forEach(link => {
-    console.log(link.__proto__);
-    if (link instanceof HTMLElement) {
-        ativarElemento(link);
-    }
-});
+button?.addEventListener('pointerdown', handleClick);
+function handleScroll(event) {
+    console.log(event);
+}
+window.addEventListener('scroll', handleScroll);
