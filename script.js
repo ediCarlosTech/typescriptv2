@@ -1,27 +1,22 @@
 "use strict";
-function normalizar(texto) {
-    return texto.trim().toLowerCase();
+const button = document.querySelector('button');
+const config = localStorage.getItem('config');
+// control flow | flow control | controle de fluxo | controle de flow
+if (button) {
+    button.click();
 }
-console.log(normalizar(' DeSign '));
-// console.log(normalizar(100));
-async function fetchJSON(url) {
-    const response = await fetch(url);
-    const data = await response.json();
-    manipularData(data);
+button?.click();
+// bug, erro histórico
+// console.log(typeof null);
+// undefined
+let total;
+function teste() {
 }
-fetchJSON('https://api.origamid.dev/json/cursos.json');
-function manipularData(data) {
-    console.log(data.nome);
+const jogo = {
+    nome: "Ragnarok",
+};
+const livro = {};
+jogo.nome?.toLowerCase();
+if (livro.nome) {
+    livro.nome.toLowerCase();
 }
-function mostrarCursos(cursos) {
-    cursos.forEach((curso) => {
-        document.body.innerHTML += `
-      <div>
-        <h2>${curso.nome}</h2>
-        <p>Horas: ${curso.horas}</p>
-      </div>
-    `;
-    });
-}
-const dados = 'o any gera problemas';
-mostrarCursos(dados);

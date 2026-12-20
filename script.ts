@@ -1,38 +1,45 @@
-function normalizar(texto: string) {
-  return texto.trim().toLowerCase();
+const button = document.querySelector('button');
+const config = localStorage.getItem('config');
+
+// control flow | flow control | controle de fluxo | controle de flow
+if (button) {
+  button.click();
 }
 
-console.log(normalizar(' DeSign '));
-// console.log(normalizar(100));
+button?.click();
 
-async function fetchJSON(url: string) {
-  const response = await fetch(url);
-  const data = await response.json();
-  manipularData(data);
+// bug, erro histórico
+// console.log(typeof null);
+
+// undefined
+let total;
+
+function teste() {
+
 }
 
-fetchJSON('https://api.origamid.dev/json/cursos.json');
+// console.log(typeof total);
 
-function manipularData(data: {nome: string}) {
-  console.log(data.nome);
+// if (total) {
+//   console.log('total foi definido');
+// } else {
+//   console.log('total não foi definido.');
+// }
+
+interface Product {
+  nome?: string;
 }
 
-interface Curso {
-  nome: string;
-  horas: number;
+const jogo: Product = {
+  nome: "Ragnarok",
 }
 
-function mostrarCursos(cursos: Curso[]) {
-  cursos.forEach((curso) => {
-    document.body.innerHTML += `
-      <div>
-        <h2>${curso.nome}</h2>
-        <p>Horas: ${curso.horas}</p>
-      </div>
-    `;
-  });
+const livro: Product = {
+
 }
 
-const dados: any = 'o any gera problemas';
+jogo.nome?.toLowerCase();
 
-mostrarCursos(dados);
+if (livro.nome) {
+  livro.nome.toLowerCase();
+}
