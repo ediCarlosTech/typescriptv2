@@ -1,22 +1,15 @@
 "use strict";
-async function fetchProduct() {
-    const response = await fetch('https://api.origamid.dev/json/notebook.json');
-    const data = await response.json();
-    console.log(data);
-    showProduct(data);
+const numeros = [10, 20, 30, 40, 50, 3];
+const valores = [10, 'Taxas', 30, 'Produto', 50, 3];
+function maiorQue10(data) {
+    return data.filter(n => n > 10);
 }
-fetchProduct();
-function showProduct(data) {
-    document.body.innerHTML = `
-    <div>
-      <h2>${data.nome}</h2>
-      <p>R$ ${data.preco}</p>
-      <div>
-        <h3>Fabricante: ${data.empresaFabricante.nome}</h3>
-      </div>
-      <div>
-        <h3>Montadora: ${data.empresaMontadora.nome}</h3>
-      </div>
-    </div>
-  `;
+function filtrarValores(data) {
+    return data.filter(item => typeof item === 'number');
 }
+console.log(maiorQue10(numeros));
+console.log(filtrarValores(valores));
+const dados = [
+    ["senhor dos aneis", 80],
+    ["a guerra dos tronos", 120]
+];

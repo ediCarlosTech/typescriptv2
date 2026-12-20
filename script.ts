@@ -1,39 +1,18 @@
-async function fetchProduct() {
-  const response = await fetch('https://api.origamid.dev/json/notebook.json');
-  const data = await response.json();
-  console.log(data);
-  showProduct(data);
+const numeros = [10, 20, 30, 40, 50, 3];
+const valores = [10, 'Taxas', 30, 'Produto', 50, 3];
+
+function maiorQue10(data: number[]) {
+  return data.filter(n => n > 10);
 }
 
-fetchProduct();
-
-interface Empresa {
-    nome: string;
-    fundacao: number;
-    pais: string;
+function filtrarValores(data: (string | number)[]) {
+  return data.filter(item => typeof item === 'number');
 }
 
-interface Product {
-  nome: string;
-  preco: number;
-  descricao: string;
-  garantia: string;
-  seguroAcidente: boolean;
-  empresaFabricante: Empresa;
-  empresaMontadora: Empresa;
-}
+console.log(maiorQue10(numeros));
+console.log(filtrarValores(valores));
 
-function showProduct(data: Product) {
-  document.body.innerHTML = `
-    <div>
-      <h2>${data.nome}</h2>
-      <p>R$ ${data.preco}</p>
-      <div>
-        <h3>Fabricante: ${data.empresaFabricante.nome}</h3>
-      </div>
-      <div>
-        <h3>Montadora: ${data.empresaMontadora.nome}</h3>
-      </div>
-    </div>
-  `
-}
+const dados = [
+  ["senhor dos aneis", 80],
+  ["a guerra dos tronos", 120]
+]
