@@ -1,43 +1,18 @@
-async function fetchCursos() {
-  const response = await fetch('https://api.origamid.dev/json/cursos.json');
+function normalizar(texto: string) {
+  return texto.trim().toLowerCase();
+}
+
+console.log(normalizar(' DeSign '));
+// console.log(normalizar(100));
+
+async function fetchJSON(url: string) {
+  const response = await fetch(url);
   const data = await response.json();
-  console.log(data);
-  mostrarCursos(data);
+  manipularData(data);
 }
 
-fetchCursos();
+fetchJSON('https://api.origamid.dev/json/cursos.json');
 
-interface Curso {
-  nome: string;
-  aulas: number;
-  gratuito: boolean;
-  horas: number;
-  idAulas: number[];
-  tags: string[];
-  nivel: 'iniciante' | 'avancado';
+function manipularData(data: {nome: string}) {
+  console.log(data.nome);
 }
-
-function mostrarCursos(cursos: Curso[]) {
-  cursos.forEach(curso => {
-
-    let color;
-    if (curso.nivel === 'iniciante') {
-      color = 'blue';
-    } else if (curso.nivel === 'avancado') {
-      color = 'red';
-    }
-
-    document.body.innerHTML += `
-      <div>
-        <h2 style="color: ${color}">${curso.nome}</h2>
-        <p>Horas: ${curso.horas}</p>
-        <p>Aulas: ${curso.aulas}</p>
-        <p>Tipo: ${curso.gratuito ? 'Gratuito' : 'Pago'}</p>
-        <p>Tags: ${curso.tags.join(', ')}</p>
-        <p>Aulas: ${curso.idAulas.join(' | ')}</p>
-      </div>
-    `
-  })
-  
-}
-
