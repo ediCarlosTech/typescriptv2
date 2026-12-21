@@ -2,5 +2,6 @@
 function abortar(mensagem) {
     throw new Error(mensagem);
 }
-abortar("Um erro ocorreu");
-console.log("Tente novamente");
+function calcular(forma) {
+    forma.perimetro(3);
+}
