@@ -1,54 +1,40 @@
-// const button = document.querySelector('button');
+const btnMobile = document.getElementById('btn-mobile');
 
-// function handleClick(event: PointerEvent) {
-//   console.log(event.pageX);
-// }
+function toggleMenu(event: PointerEvent) {
+  // console.log(event);
 
+  const nav = document.getElementById('nav');
+  // selecionando o botão dentro da função usando currentTarget;
+  const button = event.currentTarget;
 
-// button?.addEventListener('pointerdown', handleClick);
+  // modificar os atributos aria
+  if (button instanceof HTMLElement && nav) {
+    // nav.classList.toggle('active');
+    const active = nav?.classList.contains('active');
+    
+    if (active) {
+      nav.classList.remove('active');
+      button.setAttribute('aria-expanded', 'false');
+      button.setAttribute('aria-label', 'Abrir Menu');
+    } else {
+      nav.classList.add('active');
+      button.setAttribute('aria-expanded', 'true');
+      button.setAttribute('aria-label', 'Fechar Menu');
+    }
 
-// function handleScroll(event: Event) {
-//   console.log(event);
-// }
-
-// // window.addEventListener('scroll', handleScroll);
-
-
-// function ativarMenu(event: Event) {
-//   // console.log(event);
-
-//   if (event instanceof MouseEvent) {
-//     console.log(event.pageX);
-//   }
-
-//   if (event instanceof TouchEvent) {
-//     console.log(event.touches[0].pageX);
-//   }
-
-  
-// }
-
-// document.documentElement.addEventListener('mousedown', ativarMenu);
-// document.documentElement.addEventListener('touchstart', ativarMenu);
-// document.addEventListener('keydown', ativarMenu);
-
-// const button = document.querySelector("button");
-
-// function handleClick(this: HTMLButtonElement, event: MouseEvent) {
-//   console.log(this.innerText);
-// }
-
-// button?.addEventListener('click', handleClick);
-
-const button = document.querySelector("button");
-
-function handleClick(event: MouseEvent) {
-  const elemento = event.currentTarget;
-
-  if (elemento instanceof HTMLElement) {
-    console.log(elemento.innerText);
-  }
-
+    }
 }
 
-button?.addEventListener('click', handleClick);
+btnMobile?.addEventListener('pointerdown', toggleMenu);
+// Estado dos elementos
+
+// menu inativo:
+// class="" em nav
+// aria-expanded="false" em button
+// aria-label="Abrir Menu" em button
+
+
+// menu ativo:
+// class="active" em nav
+// aria-expanded="true" em button
+// aria-label="Fechar Menu" em button
