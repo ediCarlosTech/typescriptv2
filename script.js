@@ -1,7 +1,17 @@
 "use strict";
-function abortar(mensagem) {
-    throw new Error(mensagem);
+function normalizar(valor) {
+    if (typeof valor === 'string') {
+        return valor.trim().toLowerCase();
+    }
+    else {
+        return valor.map(item => item.trim().toLowerCase());
+    }
 }
-function calcular(forma) {
-    forma.perimetro(3);
+console.log(normalizar(" Produto ").toUpperCase());
+console.log(normalizar([" Banana ", "UVA      "]).filter);
+function $(seletor) {
+    return document.querySelector(seletor);
 }
+$('a')?.click();
+$('video')?.volume;
+$('.item');

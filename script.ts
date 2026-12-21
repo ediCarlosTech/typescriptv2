@@ -1,15 +1,26 @@
-function abortar(mensagem: string): never {
-  throw new Error(mensagem);
+// function overload
+function normalizar(valor: string): string;
+function normalizar(valor: string[]): string[];
+function normalizar(valor: string | string[]): string | string[] {
+
+  if (typeof valor === 'string') {
+    return valor.trim().toLowerCase();
+  } else {
+    return valor.map(item => item.trim().toLowerCase());
+  }
+
 }
 
-// abortar("Um erro ocorreu");
-// console.log("Tente novamente");
+console.log(normalizar(" Produto ").toUpperCase());
+console.log(normalizar([" Banana ", "UVA      "]).filter);
 
-interface Quadrado {
-  lado: number;
-  perimetro(lado: number): number;
+function $(seletor: 'a'): HTMLAnchorElement | null;
+function $(seletor: 'video'): HTMLVideoElement | null;
+function $(seletor: string): Element | null;
+function $(seletor: string): Element | null {
+  return document.querySelector(seletor);
 }
 
-function calcular(forma: Quadrado) {
-  forma.perimetro(3);
-}
+$('a')?.click();
+$('video')?.volume
+$('.item')
