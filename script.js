@@ -1,20 +1,38 @@
 "use strict";
-const btnMobile = document.getElementById('btn-mobile');
-function toggleMenu(event) {
-    const nav = document.getElementById('nav');
-    const button = event.currentTarget;
-    if (button instanceof HTMLElement && nav) {
-        const active = nav?.classList.contains('active');
-        if (active) {
-            nav.classList.remove('active');
-            button.setAttribute('aria-label', 'Abrir Menu');
-            button.setAttribute('aria-expanded', 'false');
-        }
-        else {
-            nav.classList.add('active');
-            button.setAttribute('aria-label', 'Fechar Menu');
-            button.setAttribute('aria-expanded', 'true');
-        }
-    }
+// function retorno<variavel>(a: variavel): variavel {
+//   return a;
+// }
+// console.log(retorno<string>('A Game'));
+// console.log(retorno<number>(122));
+// console.log(retorno<boolean>(true));
+// Exemplo 1
+// uma lista | array
+// const numeros = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+// const frutas = ['Banana', "Pêra", "Uva", "Laranja", "Limão", "Maçã"];
+// function firstFive<T>(lista: T[]): T[] {
+//   return lista.slice(0, 5);
+// }
+// console.log(firstFive(numeros));
+// console.log(firstFive(frutas).map(item => item));
+// Sample 2
+// function notNull<T>(arg: T) {
+//   if (arg !== null) {
+//     return arg;
+//   }
+//   else {
+//     return null
+//   }
+// }
+// notNull("Edi")?.toLowerCase();
+// notNull(200)?.toFixed();
+// Sample 3
+function tipoDado(a) {
+    const resultado = {
+        dado: a,
+        tipo: typeof a
+    };
+    console.log(resultado);
+    return resultado;
 }
-btnMobile?.addEventListener('pointerdown', toggleMenu);
+tipoDado(200).tipo;
+tipoDado(true).tipo;
