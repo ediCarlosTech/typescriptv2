@@ -9,3 +9,9 @@ const subtrair = (a: number, b: number) => a - b;
 subtrair(4, 3);
 
 type Callback = (event: MouseEvent) => void;
+
+function pintarTela(cor: string) {
+  document.body.style.background = cor;
+}
+
+pintarTela('red');

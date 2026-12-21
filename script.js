@@ -5,3 +5,7 @@ function somar(a, b, c) {
 somar(3, 4, 6);
 const subtrair = (a, b) => a - b;
 subtrair(4, 3);
+function pintarTela(cor) {
+    document.body.style.background = cor;
+}
+pintarTela('red');
